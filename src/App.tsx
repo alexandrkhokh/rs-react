@@ -1,3 +1,7 @@
+import {useState} from "react";
+import React from 'react';
+
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +11,34 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
-  return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
-  );
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const handleSearch = (e: React.SubmitEvent) => {
+        e.preventDefault();
+        console.log(searchQuery);
+    }
+
+    const handleInputSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const newSearchQuery = e.target.value.trim();
+        if (newSearchQuery !== searchQuery) {
+            setSearchQuery(newSearchQuery)
+        }
+    }
+    return (
+        <main>
+            <h1>Weather Dashboard — start here</h1>
+            <form onSubmit={handleSearch}>
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Enter City"
+                    onChange={handleInputSearch}
+                />
+                <button type="submit">Search</button>
+            </form>
+            <section>
+
+            </section>
+        </main>
+    );
 }
