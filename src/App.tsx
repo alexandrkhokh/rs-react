@@ -1,7 +1,3 @@
-import {useState} from "react";
-import React from 'react';
-
-
 /**
  * Placeholder starting point.
  *
@@ -10,35 +6,64 @@ import React from 'react';
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+import { useEffect, useState } from 'react';
+import React from 'react';
+import useLocalStorage from './hooks/useLocalStorage.ts';
+import getForecastByCity from './utilities/getWeatherByCity.ts';
+
+type forecast = {
+  current: {
+    apparent_temperature: number;
+    temperature_2m: number;
+    wind_speed_10m: number;
+  };
+};
+
 export function App() {
-    const [searchQuery, setSearchQuery] = useState('');
+  const [searchCity, setSearchCity] = useLocalStorage<string>('searchCity', '');
+  const [searchQuery, setSearchQuery] = useState(searchCity);
+  const [forecast, setForecast] = useState<forecast | null>(null);
 
-    const handleSearch = (e: React.SubmitEvent) => {
-        e.preventDefault();
-        console.log(searchQuery);
+  useEffect(() => {
+    const getNewForecast = async () => {
+      const newForecast = await getForecastByCity(searchCity);
+      setForecast(newForecast.forecast);
+    };
+    getNewForecast();
+  }, [searchCity]);
+
+  const handleSearch = (e: React.SubmitEvent) => {
+    e.preventDefault();
+    console.log(searchCity);
+    setSearchCity(searchQuery);
+  };
+
+  const handleInputSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newSearchQuery = e.target.value.trim();
+    if (newSearchQuery !== searchQuery) {
+      setSearchQuery(newSearchQuery);
     }
+  };
 
-    const handleInputSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const newSearchQuery = e.target.value.trim();
-        if (newSearchQuery !== searchQuery) {
-            setSearchQuery(newSearchQuery)
-        }
-    }
-    return (
-        <main>
-            <h1>Weather Dashboard — start here</h1>
-            <form onSubmit={handleSearch}>
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Enter City"
-                    onChange={handleInputSearch}
-                />
-                <button type="submit">Search</button>
-            </form>
-            <section>
+  console.log(forecast?.current?.apparent_temperature);
 
-            </section>
-        </main>
-    );
+  return (
+    <main>
+      <h1>Weather Dashboard — start here</h1>
+      <form onSubmit={handleSearch}>
+        <input
+          type="text"
+          name="search-input"
+          placeholder="Enter City"
+          value={searchQuery}
+          onChange={handleInputSearch}
+        />
+        <button type="submit">Search</button>
+      </form>
+      <section>
+        <div>{forecast?.current?.apparent_temperature}</div>
+      </section>
+    </main>
+  );
 }
