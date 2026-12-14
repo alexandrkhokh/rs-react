@@ -13,11 +13,11 @@ import useLocalStorage from './hooks/useLocalStorage.ts';
 import getForecastByCity from './utilities/getWeatherByCity.ts';
 import UnitSelector from './components/UnitSelector.tsx';
 import WeatherSection from './components/WeatherSection.tsx';
+import SearchForm from './components/SearchForm.tsx';
 
 export function App() {
   const [searchCity, setSearchCity] = useLocalStorage<string>('searchCity', '');
   const [unitSystem, setUnitSystem] = useLocalStorage<'metric' | 'imperial'>('units', 'metric');
-  const [citySearchInput, setCitySearchInput] = useState(searchCity);
   const [forecast, setForecast] = useState<forecast | null>(null);
   const [, setError] = useState<Error | null>(null);
 
@@ -28,12 +28,12 @@ export function App() {
 
     (async () => {
       try {
-        const { forecast } = await getForecastByCity(
+        const { forecast: nextForecast } = await getForecastByCity(
           searchCity,
           UNIT_SYSTEM[unitSystem],
           controller.signal,
         );
-        setForecast(forecast);
+        setForecast(nextForecast);
       } catch (e) {
         if (controller.signal.aborted) return;
         setError(() => {
@@ -45,25 +45,10 @@ export function App() {
     return () => controller.abort();
   }, [searchCity, unitSystem]);
 
-  const handleSearch = (e: React.SubmitEvent) => {
-    e.preventDefault();
-    setSearchCity(citySearchInput.trim());
-  };
-  const handleInputSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCitySearchInput(e.target.value);
-  };
   return (
     <main>
       <h1>Weather Dashboard — {searchCity ? searchCity : 'Input City Name'}</h1>
-      <form onSubmit={handleSearch}>
-        <input
-          type="text"
-          placeholder="Enter City"
-          value={citySearchInput}
-          onChange={handleInputSearch}
-        />
-        <button type="submit">Search</button>
-      </form>
+      <SearchForm initialCity={searchCity} onSearch={setSearchCity} />
       <UnitSelector value={unitSystem} onChange={setUnitSystem} />
       {forecast && <WeatherSection forecast={forecast} />}
     </main>
