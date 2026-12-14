@@ -22,9 +22,7 @@ export function App() {
   const [, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    if (!searchCity) {
-      return;
-    }
+    if (!searchCity) return;
 
     const controller = new AbortController();
 
@@ -37,9 +35,7 @@ export function App() {
         );
         setForecast(forecast);
       } catch (e) {
-        if (controller.signal.aborted) {
-          return;
-        }
+        if (controller.signal.aborted) return;
         setError(() => {
           throw e;
         });
