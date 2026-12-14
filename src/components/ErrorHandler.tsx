@@ -1,3 +1,4 @@
+import styles from './ErrorHandler.module.scss';
 import { memo } from 'react';
 
 interface ErrorProps {
@@ -19,9 +20,11 @@ function getMessage(message: string): string {
 
 function ErrorHandler({ errorData }: ErrorProps) {
   return (
-    <div className="text-center">
-      <p className="error-message">{getMessage(errorData.message)}</p>
-      <button onClick={() => window.location.reload()}>Reload Page</button>
+    <div className={styles.root}>
+      <p className={styles.message}>{getMessage(errorData.message)}</p>
+      <button className={styles.button} onClick={() => window.location.reload()}>
+        Reload Page
+      </button>
     </div>
   );
 }

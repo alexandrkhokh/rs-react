@@ -1,0 +1,16 @@
+@mixin control {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@mixin button {
+  @include control;
+  cursor: pointer;
+
+  &:hover {
+    background: #f3f3f3;
+  }
+}

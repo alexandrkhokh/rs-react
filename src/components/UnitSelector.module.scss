@@ -1,0 +1,6 @@
+@use '../styles/controls' as *;
+
+.select {
+  @include control;
+  cursor: pointer;
+}

@@ -1,3 +1,4 @@
+import styles from './SearchForm.module.scss';
 import { useState } from 'react';
 
 type Props = {
@@ -14,14 +15,17 @@ export default function SearchForm({ initialCity, onSearch }: Props) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <input
+        className={styles.input}
         type="text"
         placeholder="Enter City"
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
-      <button type="submit">Search</button>
+      <button className={styles.button} type="submit">
+        Search
+      </button>
     </form>
   );
 }
