@@ -1,4 +1,5 @@
 import fetchJSON from './fetchJSON.ts';
+import { type Options } from '../types';
 
 const geocodingApiUrl = 'https://geocoding-api.open-meteo.com/v1';
 const forecastApiUrl = 'https://api.open-meteo.com/v1';
@@ -22,7 +23,7 @@ export async function getCityCoordinatesByName(city: string) {
   return place;
 }
 
-export default async function getForecastByCity(city: string) {
+export default async function getForecastByCity(city: string, options?: Partial<Options>) {
   const place = await getCityCoordinatesByName(city);
 
   const forecastParams = new URLSearchParams({
@@ -30,6 +31,8 @@ export default async function getForecastByCity(city: string) {
     longitude: String(place.longitude),
 
     current: ['temperature_2m', 'apparent_temperature', 'weather_code', 'wind_speed_10m'].join(','),
+
+    ...options,
 
     timezone: 'auto',
   });
