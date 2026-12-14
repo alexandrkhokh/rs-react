@@ -19,24 +19,42 @@ export function App() {
   const [unitSystem, setUnitSystem] = useLocalStorage<'metric' | 'imperial'>('units', 'metric');
   const [citySearchInput, setCitySearchInput] = useState(searchCity);
   const [forecast, setForecast] = useState<forecast | null>(null);
+  const [, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    const getNewForecast = async () => {
-      const newForecast = await getForecastByCity(searchCity, UNIT_SYSTEM[unitSystem]);
-      setForecast(newForecast.forecast);
-    };
-    getNewForecast();
+    if (!searchCity) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    (async () => {
+      try {
+        const { forecast } = await getForecastByCity(
+          searchCity,
+          UNIT_SYSTEM[unitSystem],
+          controller.signal,
+        );
+        setForecast(forecast);
+      } catch (e) {
+        if (controller.signal.aborted) {
+          return;
+        }
+        setError(() => {
+          throw e;
+        });
+      }
+    })();
+
+    return () => controller.abort();
   }, [searchCity, unitSystem]);
 
   const handleSearch = (e: React.SubmitEvent) => {
     e.preventDefault();
-    setSearchCity(citySearchInput);
+    setSearchCity(citySearchInput.trim());
   };
   const handleInputSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newSearchQuery = e.target.value.trim();
-    if (newSearchQuery !== citySearchInput) {
-      setCitySearchInput(newSearchQuery);
-    }
+    setCitySearchInput(e.target.value);
   };
   return (
     <main>
@@ -51,7 +69,7 @@ export function App() {
         <button type="submit">Search</button>
       </form>
       <UnitSelector value={unitSystem} onChange={setUnitSystem} />
-      <WeatherSection forecast={forecast} />
+      {forecast && <WeatherSection forecast={forecast} />}
     </main>
   );
 }

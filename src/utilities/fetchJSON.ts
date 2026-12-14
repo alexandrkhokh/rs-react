@@ -1,7 +1,7 @@
-export default async function fetchJSON(url: string) {
-  const response = await fetch(url);
+export default async function fetchJSON(url: string, signal?: AbortSignal) {
+  const response = await fetch(url, { signal });
   if (!response.ok) {
-    throw new Error(`Ошибка HTTP: ${response.status}`);
+    throw new Error(String(response.status));
   }
 
   return response.json();

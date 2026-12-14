@@ -4,7 +4,7 @@ import { type Options } from '../types';
 const geocodingApiUrl = 'https://geocoding-api.open-meteo.com/v1';
 const forecastApiUrl = 'https://api.open-meteo.com/v1';
 
-export async function getCityCoordinatesByName(city: string) {
+export async function getCityCoordinatesByName(city: string, signal?: AbortSignal) {
   const geocodingParams = new URLSearchParams({
     name: city,
     count: '1',
@@ -14,6 +14,7 @@ export async function getCityCoordinatesByName(city: string) {
 
   const geocodingData: { results: { latitude: string; longitude: string }[] } = await fetchJSON(
     geocodingApiUrl + `/search?${geocodingParams}`,
+    signal,
   );
   const place = geocodingData.results?.[0];
 
@@ -23,8 +24,12 @@ export async function getCityCoordinatesByName(city: string) {
   return place;
 }
 
-export default async function getForecastByCity(city: string, options?: Partial<Options>) {
-  const place = await getCityCoordinatesByName(city);
+export default async function getForecastByCity(
+  city: string,
+  options?: Partial<Options>,
+  signal?: AbortSignal,
+) {
+  const place = await getCityCoordinatesByName(city, signal);
 
   const forecastParams = new URLSearchParams({
     latitude: String(place.latitude),
@@ -37,7 +42,7 @@ export default async function getForecastByCity(city: string, options?: Partial<
     timezone: 'auto',
   });
 
-  const forecast = await fetchJSON(forecastApiUrl + `/forecast?${forecastParams}`);
+  const forecast = await fetchJSON(forecastApiUrl + `/forecast?${forecastParams}`, signal);
 
   return { place, forecast };
 }

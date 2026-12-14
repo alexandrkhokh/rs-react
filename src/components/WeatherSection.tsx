@@ -1,10 +1,10 @@
 import { type forecast } from '../types';
 
-type Prop = {
+type Props = {
   forecast: forecast;
 };
 
-export default function WeatherSection({ forecast }: Prop) {
+export default function WeatherSection({ forecast }: Props) {
   return (
     <section>
       <div>
