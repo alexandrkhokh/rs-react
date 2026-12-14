@@ -1,0 +1,15 @@
+@use '../styles/controls' as *;
+
+.root {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.message {
+  margin: 0 0 1rem;
+  color: #b00020;
+}
+
+.button {
+  @include button;
+}

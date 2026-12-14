@@ -1,0 +1,17 @@
+@use '../styles/controls' as *;
+
+.form {
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.input {
+  @include control;
+  flex: 1;
+  min-width: 0;
+}
+
+.button {
+  @include button;
+}

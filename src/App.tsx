@@ -7,7 +7,8 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import React, { useEffect, useState } from 'react';
+import styles from './App.module.scss';
+import { useEffect, useState } from 'react';
 import { UNIT_SYSTEM, type forecast } from './types';
 import useLocalStorage from './hooks/useLocalStorage.ts';
 import getForecastByCity from './utilities/getWeatherByCity.ts';
@@ -46,10 +47,14 @@ export function App() {
   }, [searchCity, unitSystem]);
 
   return (
-    <main>
-      <h1>Weather Dashboard — {searchCity ? searchCity : 'Input City Name'}</h1>
-      <SearchForm initialCity={searchCity} onSearch={setSearchCity} />
-      <UnitSelector value={unitSystem} onChange={setUnitSystem} />
+    <main className={styles.app}>
+      <h1 className={styles.title}>
+        Weather Dashboard — {searchCity ? searchCity : 'Input City Name'}
+      </h1>
+      <div className={styles.controls}>
+        <SearchForm initialCity={searchCity} onSearch={setSearchCity} />
+        <UnitSelector value={unitSystem} onChange={setUnitSystem} />
+      </div>
       {forecast && <WeatherSection forecast={forecast} />}
     </main>
   );
