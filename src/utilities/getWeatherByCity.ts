@@ -12,7 +12,7 @@ export async function getCityCoordinatesByName(city: string, signal?: AbortSigna
     format: 'json',
   });
 
-  const geocodingData: { results: { latitude: string; longitude: string }[] } = await fetchJSON(
+  const geocodingData: { results: { latitude: number; longitude: number }[] } = await fetchJSON(
     geocodingApiUrl + `/search?${geocodingParams}`,
     signal,
   );
@@ -36,10 +36,8 @@ export default async function getForecastByCity(
     longitude: String(place.longitude),
 
     current: ['temperature_2m', 'apparent_temperature', 'weather_code', 'wind_speed_10m'].join(','),
-
-    ...options,
-
     timezone: 'auto',
+    ...options,
   });
 
   const forecast = await fetchJSON(forecastApiUrl + `/forecast?${forecastParams}`, signal);
