@@ -15,6 +15,7 @@ import getForecastByCity from './utilities/getWeatherByCity.ts';
 import UnitSelector from './components/UnitSelector.tsx';
 import WeatherSection from './components/WeatherSection.tsx';
 import SearchForm from './components/SearchForm.tsx';
+import TestError from './components/TestError.tsx';
 
 export function App() {
   const [searchCity, setSearchCity] = useLocalStorage<string>('searchCity', '');
@@ -56,6 +57,7 @@ export function App() {
         <UnitSelector value={unitSystem} onChange={setUnitSystem} />
       </div>
       {forecast && <WeatherSection forecast={forecast} />}
+      <TestError />
     </main>
   );
 }
