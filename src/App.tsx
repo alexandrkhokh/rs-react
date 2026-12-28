@@ -28,7 +28,7 @@ export function App() {
 
   return (
     <main className="catalog-page">
-      <h1>Каталог товаров</h1>
+      <h1>Mini-shop</h1>
       {isLoading && <p>Загрузка товаров…</p>}
       {error && (
         <p className="catalog-error" role="alert">
