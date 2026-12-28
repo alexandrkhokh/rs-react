@@ -1,0 +1,58 @@
+@use '../vars' as *;
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: $white;
+  border-bottom: 1px solid $gray-200;
+  box-shadow: 0 1px 2px $gray-200;
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $black;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    color: $black;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 150ms ease-out,
+      background-color 150ms ease-out;
+
+    &:hover {
+      background: $gray-100;
+    }
+
+    &--active {
+      color: $accent;
+      background: $accent-soft;
+    }
+  }
+
+  &__brand:focus-visible,
+  &__link:focus-visible {
+    outline: 2px solid $accent-focus;
+    outline-offset: 2px;
+  }
+}

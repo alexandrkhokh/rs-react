@@ -1,0 +1,44 @@
+// BREAKPOINTS
+$xs: 480px;
+$sm: 576px;
+$md: 768px;
+$lg: 1024px;
+$xl: 1400px;
+$xxl: 1500px;
+
+// COLORS
+$black: #0f172a;
+$gray-100: #f4f5f7;
+$gray-200: #e5e7eb;
+$white: #ffffff;
+$accent: #1d4ed8;
+$accent-focus: #2563eb;
+$accent-soft: #dbeafe;
+$error: #b42318;
+
+// TRANSITIONS
+$transition: 200ms ease-out;
+
+// THEME
+$border-radius: 16px;
+$heading-font: 'Geist', sans-serif;
+$text-font: 'Geist', sans-serif;
+$bold-weight: 600;
+
+$grid-gutters: (
+  'xs': 20px,
+  'sm': 24px,
+  'md': 30px,
+  'lg': 32px,
+  'xl': 34px,
+  'xxl': 36px,
+);
+
+$grid-breakpoints: (
+  'xs': 0,
+  'sm': $sm,
+  'md': $md,
+  'lg': $lg,
+  'xl': $xl,
+  'xxl': $xxl,
+);

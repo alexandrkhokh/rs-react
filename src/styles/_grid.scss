@@ -1,0 +1,28 @@
+@use 'sass:map';
+@use 'vars' as *;
+
+$container-max-widths: (
+  'sm': $sm - map.get($grid-gutters, 'sm'),
+  'md': $md - map.get($grid-gutters, 'md'),
+  'lg': $lg - map.get($grid-gutters, 'lg'),
+  'xl': $xl - map.get($grid-gutters, 'xl'),
+  'xxl': $xxl - map.get($grid-gutters, 'xxl'),
+);
+
+.container {
+  width: 100%;
+  max-width: $xs - map.get($grid-gutters, 'xs');
+  margin-right: auto;
+  margin-left: auto;
+  padding: 32px calc(#{map.get($grid-gutters, 'xs')} / 2);
+
+  @each $breakpoint, $width in $grid-breakpoints {
+    @if $breakpoint != 'xs' {
+      @media (min-width: #{$width}) {
+        max-width: map.get($container-max-widths, $breakpoint);
+        padding-right: calc(#{map.get($grid-gutters, $breakpoint)} / 2);
+        padding-left: calc(#{map.get($grid-gutters, $breakpoint)} / 2);
+      }
+    }
+  }
+}

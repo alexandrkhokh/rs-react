@@ -27,7 +27,7 @@ export function App() {
   }, []);
 
   return (
-    <main className="catalog-page">
+    <main className="container">
       <h1>Mini-shop</h1>
       {isLoading && <p>Загрузка товаров…</p>}
       {error && (
