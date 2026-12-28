@@ -1,0 +1,24 @@
+@use 'vars' as *;
+
+@mixin shadow-border {
+  box-shadow:
+    1px 1px 1px 0 $gray-200,
+    2px 2px 5px 0 $gray-200;
+}
+
+@mixin transition($property...) {
+  transition: $property $transition;
+}
+
+@mixin product-card-template {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: $white;
+  border-radius: $border-radius;
+  transform: scale(1);
+
+  @include shadow-border;
+  @include transition(transform);
+}

@@ -1,20 +1,36 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { QueryClientProvider } from '@tanstack/react-query';
+import { ProductCard } from './components/ProductCard';
+import { useProducts } from './queries/products';
+import { queryClient } from './queries/queryClient';
+
+function Catalog() {
+  const { data: products = [], error, isPending } = useProducts();
+
+  return (
+    <main className="container">
+      <h1>Mini-shop</h1>
+      {isPending && <p>Загрузка товаров…</p>}
+      {error && (
+        <p className="catalog-error" role="alert">
+          Не удалось загрузить товары: {error.message}
+        </p>
+      )}
+      {!isPending && !error && products.length === 0 && <p>Товары не найдены</p>}
+      {products.length > 0 && (
+        <div className="products__cards-row">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
+
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <Catalog />
+    </QueryClientProvider>
   );
 }
